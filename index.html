@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林晓语 · 独立设计师</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CSS 变量 ===== */
+:root {
+  --bg: #FAFAF7;
+  --primary: #F9C784;
+  --secondary: #A8D8B9;
+  --accent: #F4A9C4;
+  --ink: #2C2C2C;
+  --mist: #888888;
+  --card: #FFFFFF;
+}
+
+/* ===== 全局重置 ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== 容器 ===== */
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Section 通用 ===== */
+section {
+  padding: 80px 0;
+}
+
+/* ===== Hero ===== */
+#hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 100px;
+  padding-bottom: 80px;
+}
+
+.hero-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(64px, 12vw, 120px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+  animation: fadeIn 0.6s both;
+}
+
+.hero-en-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.25em;
+  color: var(--mist);
+  margin-top: 8px;
+  animation: fadeIn 0.6s 0.15s both;
+}
+
+.hero-tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--primary);
+  margin-top: 24px;
+  animation: fadeIn 0.6s 0.3s both;
+}
+
+.hero-pills {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  animation: fadeIn 0.6s 0.45s both;
+}
+
+.pill {
+  background: var(--secondary);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.hero-city {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--mist);
+  animation: fadeIn 0.6s 0.55s both;
+}
+
+.city-arrow {
+  animation: arrowShift 1.5s ease-in-out infinite alternate;
+}
+
+.hero-scroll {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--mist);
+  margin-top: 64px;
+  letter-spacing: 0.1em;
+  animation: fadeIn 0.6s 0.7s both;
+}
+
+.hero-decor {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.12;
+  right: -80px;
+  top: 40px;
+  pointer-events: none;
+}
+
+/* ===== 动画 ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes arrowShift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+
+/* ===== Section 标题（双语叠加） ===== */
+.section-title {
+  position: relative;
+  margin-bottom: 48px;
+}
+
+.section-title-bg {
+  position: absolute;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 72px;
+  font-weight: 600;
+  color: var(--primary);
+  opacity: 0.2;
+  top: -24px;
+  left: 0;
+  pointer-events: none;
+}
+
+.section-title-text {
+  position: relative;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ===== About ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.about-text {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.about-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.habit-card {
+  background: rgba(249, 199, 132, 0.18);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habit-emoji {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.habit-text {
+  font-size: 14px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 640px) {
+  .hero-name {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+  .hero-decor {
+    width: 260px;
+    height: 260px;
+    right: -60px;
+    top: 20px;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .timeline-card:nth-child(odd) {
+    margin-right: 0;
+  }
+  .timeline-card:nth-child(even) {
+    margin-left: 32px;
+  }
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+  .connect-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-inner {
+    height: auto;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+  }
+}
+
+/* ===== Interests 跑马灯 ===== */
+.marquee-container {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.marquee-row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-block;
+}
+
+.marquee-left .marquee-track {
+  animation: scrollLeft 28s linear infinite;
+}
+
+.marquee-right .marquee-track {
+  animation: scrollRight 28s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.interest-pill {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  margin: 0 8px;
+  border: 1px solid;
+}
+
+.interest-pill.c1 { border-color: var(--primary); color: var(--primary); }
+.interest-pill.c2 { border-color: var(--secondary); color: #5BAD7E; }
+.interest-pill.c3 { border-color: var(--accent); color: #C8638A; }
+.interest-pill.c4 { border-color: var(--ink); color: var(--ink); }
+
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* ===== Skills ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  transition: all 0.25s ease;
+}
+
+.skill-card:hover {
+  background: color-mix(in srgb, var(--skill-color) 8%, var(--card));
+  border-color: color-mix(in srgb, var(--skill-color) 30%, transparent);
+  transform: scale(1.03);
+}
+
+.skill-info {
+  flex: 1;
+}
+
+.skill-name {
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--ink);
+}
+
+.skill-desc {
+  font-size: 13px;
+  color: var(--mist);
+  margin-top: 4px;
+}
+
+.skill-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* ===== Journey 时间线 ===== */
+.timeline {
+  position: relative;
+  padding-left: 16px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--secondary);
+}
+
+.timeline-card {
+  position: relative;
+  background: var(--card);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-left: 32px;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: var(--delay);
+}
+
+.timeline-card.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  left: -39px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.timeline-card:nth-child(odd) {
+  margin-right: 20px;
+}
+
+.timeline-card:nth-child(even) {
+  margin-left: 48px;
+}
+
+.timeline-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timeline-desc {
+  font-size: 13px;
+  color: var(--mist);
+  line-height: 1.8;
+  margin-top: 6px;
+}
+
+/* ===== Works 作品集 ===== */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.work-card {
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.work-cover {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 项目 1 封面：几何圆形 */
+.work-cover-1 { background: var(--primary); }
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--card);
+  opacity: 0.3;
+}
+.c1-a { width: 120px; height: 120px; top: -30px; right: -20px; }
+.c1-b { width: 60px; height: 60px; bottom: 20px; left: 20px; }
+.c1-c { width: 40px; height: 40px; top: 50px; right: 50px; }
+
+/* 项目 2 封面：波浪 */
+.work-cover-2 { background: var(--secondary); }
+.deco-wave {
+  position: absolute;
+  width: 140%;
+  left: -20%;
+  border-radius: 50%;
+  background: var(--card);
+  opacity: 0.4;
+  height: 40px;
+}
+.w2-a { top: 10px; }
+.w2-b { top: 45px; height: 30px; }
+.w2-c { top: 75px; height: 36px; }
+.w2-d { top: 110px; height: 28px; }
+.w2-e { top: 140px; height: 34px; }
+
+/* 项目 3 封面：散点 */
+.work-cover-3 { background: var(--accent); }
+.deco-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--card);
+  opacity: 0.5;
+}
+.d3-1  { top: 20px; left: 15%; }
+.d3-2  { top: 40px; left: 60%; }
+.d3-3  { top: 70px; left: 25%; }
+.d3-4  { top: 30px; left: 80%; }
+.d3-5  { top: 90px; left: 45%; }
+.d3-6  { top: 55px; left: 35%; }
+.d3-7  { top: 110px; left: 70%; }
+.d3-8  { top: 140px; left: 10%; }
+.d3-9  { top: 130px; left: 50%; }
+.d3-10 { top: 160px; left: 85%; }
+.d3-11 { top: 15px; left: 42%; }
+.d3-12 { top: 105px; left: 28%; }
+
+/* 卡片下半部分 */
+.work-body {
+  padding: 20px 24px;
+}
+
+.work-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+.work-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.work-desc {
+  font-size: 13px;
+  color: var(--mist);
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+.work-link {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  margin-top: 16px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.work-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.work-card:hover .work-link {
+  color: var(--primary);
+}
+
+.work-card:hover .work-arrow {
+  transform: translateX(4px);
+}
+
+/* ===== Connect ===== */
+.connect-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+.connect-sub {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 15px;
+  color: var(--mist);
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 48px;
+}
+
+.connect-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.connect-card {
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, border-width 0.2s;
+}
+
+.connect-card:hover {
+  border-color: var(--primary);
+  border-width: 1.5px;
+}
+
+.connect-emoji {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.connect-label {
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.connect-value {
+  font-size: 13px;
+  color: var(--mist);
+}
+
+.wechat-placeholder {
+  width: 140px;
+  height: 140px;
+  border: 2px dashed rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px auto 0;
+}
+
+.wechat-text {
+  font-size: 13px;
+  color: var(--mist);
+}
+
+/* ===== 滚动进度条 ===== */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--primary);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ===== 回到顶部按钮 ===== */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 32px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 9998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== Section 滚动入场 ===== */
+section.fade-section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+section.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Footer ===== */
+footer {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.footer-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-left {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+}
+
+.footer-right {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+<main>
+  <!-- Hero 首屏 -->
+  <section id="hero">
+    <div class="container">
+      <h1 class="hero-name">林晓语</h1>
+      <p class="hero-en-name">Xiao Yu Lin</p>
+      <p class="hero-tagline">独立设计师 · 用视觉讲故事</p>
+      <div class="hero-pills">
+        <span class="pill">UI 设计师</span>
+        <span class="pill">自由职业者</span>
+        <span class="pill">在读研究生</span>
+      </div>
+      <div class="hero-city">
+        <span class="city-tag">📍 云南</span>
+        <span class="city-arrow">→</span>
+        <span class="city-tag">成都</span>
+      </div>
+      <p class="hero-scroll">scroll ↓</p>
+    </div>
+    <div class="hero-decor"></div>
+  </section>
+
+  <!-- About 关于我 -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-title-bg">About</span>
+        <h2 class="section-title-text">关于我</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-text">热爱设计和文字，相信好的视觉能改变人的心情。研究生在读，方向是人机交互，同时接设计类 freelance 项目。来自云南，现在在成都，习惯在咖啡馆工作。</p>
+        <div class="about-cards">
+          <div class="habit-card">
+            <span class="habit-emoji">📝</span>
+            <span class="habit-text">每天写 100 字日记，已坚持两年</span>
+          </div>
+          <div class="habit-card">
+            <span class="habit-emoji">🎬</span>
+            <span class="habit-text">每周看一部电影做笔记</span>
+          </div>
+          <div class="habit-card">
+            <span class="habit-emoji">✏️</span>
+            <span class="habit-text">坚持手绘插画 3 年</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interests 兴趣 -->
+  <section id="interests">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-title-bg">Interests</span>
+        <h2 class="section-title-text">我感兴趣的一切</h2>
+      </div>
+      <div class="marquee-container">
+        <div class="marquee-row marquee-left">
+          <div class="marquee-track">
+            <span class="interest-pill c1">复古胶片摄影</span>
+            <span class="interest-pill c2">独立咖啡馆探店</span>
+            <span class="interest-pill c3">手绘插画</span>
+            <span class="interest-pill c4">日系文具收集</span>
+            <span class="interest-pill c1">播客</span>
+            <span class="interest-pill c2">骑行</span>
+            <span class="interest-pill c3">读小说</span>
+            <span class="interest-pill c4">逛博物馆</span>
+            <span class="interest-pill c1">复古胶片摄影</span>
+            <span class="interest-pill c2">独立咖啡馆探店</span>
+            <span class="interest-pill c3">手绘插画</span>
+            <span class="interest-pill c4">日系文具收集</span>
+            <span class="interest-pill c1">播客</span>
+            <span class="interest-pill c2">骑行</span>
+            <span class="interest-pill c3">读小说</span>
+            <span class="interest-pill c4">逛博物馆</span>
+          </div>
+        </div>
+        <div class="marquee-row marquee-right">
+          <div class="marquee-track">
+            <span class="interest-pill c1">复古胶片摄影</span>
+            <span class="interest-pill c2">独立咖啡馆探店</span>
+            <span class="interest-pill c3">手绘插画</span>
+            <span class="interest-pill c4">日系文具收集</span>
+            <span class="interest-pill c1">播客</span>
+            <span class="interest-pill c2">骑行</span>
+            <span class="interest-pill c3">读小说</span>
+            <span class="interest-pill c4">逛博物馆</span>
+            <span class="interest-pill c1">复古胶片摄影</span>
+            <span class="interest-pill c2">独立咖啡馆探店</span>
+            <span class="interest-pill c3">手绘插画</span>
+            <span class="interest-pill c4">日系文具收集</span>
+            <span class="interest-pill c1">播客</span>
+            <span class="interest-pill c2">骑行</span>
+            <span class="interest-pill c3">读小说</span>
+            <span class="interest-pill c4">逛博物馆</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills 技能 -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-title-bg">Skills</span>
+        <h2 class="section-title-text">我的技能</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card" style="--skill-color: #F9C784;">
+          <div class="skill-info">
+            <p class="skill-name">Figma</p>
+            <p class="skill-desc">UI设计与原型</p>
+          </div>
+          <div class="skill-swatch" style="background: #F9C784;"></div>
+        </div>
+        <div class="skill-card" style="--skill-color: #A8D8B9;">
+          <div class="skill-info">
+            <p class="skill-name">Procreate</p>
+            <p class="skill-desc">数字插画</p>
+          </div>
+          <div class="skill-swatch" style="background: #A8D8B9;"></div>
+        </div>
+        <div class="skill-card" style="--skill-color: #F4A9C4;">
+          <div class="skill-info">
+            <p class="skill-name">Adobe Illustrator</p>
+            <p class="skill-desc">品牌视觉</p>
+          </div>
+          <div class="skill-swatch" style="background: #F4A9C4;"></div>
+        </div>
+        <div class="skill-card" style="--skill-color: #B5D5F5;">
+          <div class="skill-info">
+            <p class="skill-name">HTML / CSS</p>
+            <p class="skill-desc">前端基础</p>
+          </div>
+          <div class="skill-swatch" style="background: #B5D5F5;"></div>
+        </div>
+        <div class="skill-card" style="--skill-color: #D4C5F9;">
+          <div class="skill-info">
+            <p class="skill-name">Notion</p>
+            <p class="skill-desc">项目管理与知识整理</p>
+          </div>
+          <div class="skill-swatch" style="background: #D4C5F9;"></div>
+        </div>
+        <div class="skill-card" style="--skill-color: #F5C5A3;">
+          <div class="skill-info">
+            <p class="skill-name">摄影后期</p>
+            <p class="skill-desc">Lightroom</p>
+          </div>
+          <div class="skill-swatch" style="background: #F5C5A3;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey 经历 -->
+  <section id="journey">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-title-bg">Journey</span>
+        <h2 class="section-title-text">走过的路</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-card" style="--delay: 0s;">
+          <h3 class="timeline-title">品牌设计的起点</h3>
+          <p class="timeline-desc">独立完成过 3 个品牌从 0 到 1 的视觉系统，logo、色彩、字体规范，一个人做完的。</p>
+        </div>
+        <div class="timeline-card" style="--delay: 0.1s;">
+          <h3 class="timeline-title">设计马拉松</h3>
+          <p class="timeline-desc">参加过 2 次设计马拉松，一次拿到最佳视觉奖。高强度 48 小时，但每次都值得。</p>
+        </div>
+        <div class="timeline-card" style="--delay: 0.2s;">
+          <h3 class="timeline-title">协会里的那几年</h3>
+          <p class="timeline-desc">在校担任设计协会副会长，组织了超过 10 场展览。喜欢让一群人因为美的东西聚在一起。</p>
+        </div>
+        <div class="timeline-card" style="--delay: 0.3s;">
+          <h3 class="timeline-title">内容创作者</h3>
+          <p class="timeline-desc">小红书设计类博主，200+ 粉丝，周更。写的都是真正踩过的坑和想清楚的事。</p>
+        </div>
+        <div class="timeline-card" style="--delay: 0.4s;">
+          <h3 class="timeline-title">用脚步换来的阅历</h3>
+          <p class="timeline-desc">做过咖啡师、书店店员、展览志愿者。这些不在作品集里，但塑造了我的审美和性格。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works 作品集 -->
+  <section id="works">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-title-bg">Works</span>
+        <h2 class="section-title-text">我的作品</h2>
+      </div>
+      <div class="works-grid">
+        <!-- 项目 1：茶饮品牌 -->
+        <a href="#" class="work-card">
+          <div class="work-cover work-cover-1">
+            <div class="deco-circle c1-a"></div>
+            <div class="deco-circle c1-b"></div>
+            <div class="deco-circle c1-c"></div>
+          </div>
+          <div class="work-body">
+            <p class="work-subtitle">BRAND VISUAL IDENTITY</p>
+            <h3 class="work-title">某茶饮品牌视觉重设计</h3>
+            <p class="work-desc">从品牌定位到落地物料，完整的视觉系统重建。</p>
+            <span class="work-link">查看项目 <span class="work-arrow">→</span></span>
+          </div>
+        </a>
+        <!-- 项目 2：城市切片 -->
+        <a href="#" class="work-card">
+          <div class="work-cover work-cover-2">
+            <div class="deco-wave w2-a"></div>
+            <div class="deco-wave w2-b"></div>
+            <div class="deco-wave w2-c"></div>
+            <div class="deco-wave w2-d"></div>
+            <div class="deco-wave w2-e"></div>
+          </div>
+          <div class="work-body">
+            <p class="work-subtitle">ILLUSTRATION SERIES</p>
+            <h3 class="work-title">个人插画系列「城市切片」</h3>
+            <p class="work-desc">用插画记录城市里被忽略的角落。</p>
+            <span class="work-link">查看项目 <span class="work-arrow">→</span></span>
+          </div>
+        </a>
+        <!-- 项目 3：交互原型 -->
+        <a href="#" class="work-card">
+          <div class="work-cover work-cover-3">
+            <span class="deco-dot d3-1"></span>
+            <span class="deco-dot d3-2"></span>
+            <span class="deco-dot d3-3"></span>
+            <span class="deco-dot d3-4"></span>
+            <span class="deco-dot d3-5"></span>
+            <span class="deco-dot d3-6"></span>
+            <span class="deco-dot d3-7"></span>
+            <span class="deco-dot d3-8"></span>
+            <span class="deco-dot d3-9"></span>
+            <span class="deco-dot d3-10"></span>
+            <span class="deco-dot d3-11"></span>
+            <span class="deco-dot d3-12"></span>
+          </div>
+          <div class="work-body">
+            <p class="work-subtitle">UX / INTERACTION DESIGN</p>
+            <h3 class="work-title">毕业设计·交互原型</h3>
+            <p class="work-desc">一个帮助独居老人建立社交连接的 App 原型。</p>
+            <span class="work-link">查看项目 <span class="work-arrow">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect 联系方式 -->
+  <section id="connect">
+    <div class="container">
+      <h2 class="connect-title">你好，我在这里</h2>
+      <p class="connect-sub">如果你觉得我们可以聊聊，随时来找我。</p>
+      <div class="connect-grid">
+        <a href="mailto:xiaoyulin@example.com" class="connect-card">
+          <span class="connect-emoji">📧</span>
+          <span class="connect-label">邮箱</span>
+          <span class="connect-value">xiaoyulin@example.com</span>
+        </a>
+        <a href="#" class="connect-card">
+          <span class="connect-emoji">📕</span>
+          <span class="connect-label">小红书</span>
+          <span class="connect-value">@林晓语</span>
+        </a>
+        <a href="#" class="connect-card">
+          <span class="connect-emoji">💬</span>
+          <span class="connect-label">知乎</span>
+          <span class="connect-value">@林晓语</span>
+        </a>
+        <a href="#" class="connect-card">
+          <span class="connect-emoji">📖</span>
+          <span class="connect-label">公众号</span>
+          <span class="connect-value">晓语的设计笔记</span>
+        </a>
+      </div>
+      <div class="wechat-placeholder">
+        <span class="wechat-text">微信二维码</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-left">林晓语 · 2025</span>
+    <span class="footer-right">感谢你来了解我 ✨</span>
+  </div>
+</footer>
+
+<script>
+/* ===== 滚动进度条 ===== */
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = progress + '%';
+});
+
+/* ===== 回到顶部按钮 ===== */
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) {
+    backToTop.classList.add('visible');
+  } else {
+    backToTop.classList.remove('visible');
+  }
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ===== Section 滚动入场（Hero 除外） ===== */
+const fadeSections = document.querySelectorAll('section:not(#hero)');
+fadeSections.forEach(s => s.classList.add('fade-section'));
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      sectionObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+fadeSections.forEach(s => sectionObserver.observe(s));
+
+/* ===== Journey 卡片滚动入场 ===== */
+const timelineCards = document.querySelectorAll('.timeline-card');
+const timelineObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+timelineCards.forEach(card => timelineObserver.observe(card));
+</script>
+</body>
+</html>
